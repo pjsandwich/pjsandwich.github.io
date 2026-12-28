@@ -2,7 +2,7 @@
 title: UnitedHealth Group — RxJS Federated Mobile Architecture
 org: UnitedHealth Group
 kind: project
-summary: Co-designed an RxJS event-driven federated architecture for the UnitedHealthcare React Native app so 10+ independent teams could ship from separate repositories, then led platform governance, Wallet, and biometrics work.
+summary: Co-designed an RxJS event-driven federated architecture for the UnitedHealthcare React Native app so 10+ independent teams could ship from separate repositories, then owned Google Wallet end-to-end and shipped Apple Wallet, biometrics, HSID Login, and UCard ID.
 period: Dec 2022 — Nov 2025
 tags:
   - React Native
@@ -24,8 +24,8 @@ The mobile platform team co-designed and launched an RxJS event-driven federated
 
 The role later moved into platform governance and developer-experience leadership: cross-repo architecture guardrails, engineering documentation, and system-level troubleshooting across the federated teams.
 
-Native iOS and Android modules cover Apple Wallet, Google Wallet, and device biometrics. Core authentication (HSID Login) and UCard ID features sit on that same mobile platform. Mobile CI/CD pipelines were owned end to end, including the migration from GitHub Actions to Bitrise.
+The entire Google Wallet implementation was owned end-to-end, from product handoff through production rollout. Apple Wallet and device biometrics were built alongside HSID Login and UCard ID, serving millions of primary and dependent members. Mobile CI/CD pipelines were owned end to end, including the migration from GitHub Actions to Bitrise.
 
 ## Outcome
 
-Independent teams can ship from separate repositories without direct main-repo access. Platform governance, native wallet and biometric modules, and the Bitrise release path give the federated app a shared architecture and a consistent delivery process.
+Independent teams can ship from separate repositories without direct main-repo access. Google Wallet shipped from product handoff through production rollout, alongside Apple Wallet, device biometrics, HSID Login, and UCard ID for millions of primary and dependent members. Platform governance and the Bitrise release path give the federated app a shared architecture and a consistent delivery process.

@@ -37,7 +37,7 @@ export const experience: ExperienceItem[] = [
       'Co-designed UnitedHealthcare’s RxJS event-driven federated architecture for the React Native app so 10+ independent feature teams could ship from separate repositories.',
     highlights: [
       'Moved into platform governance and developer-experience leadership, owning cross-repo architecture guardrails, engineering documentation, and system-level troubleshooting.',
-      'Built native iOS and Android modules for Apple Wallet, Google Wallet, and device biometrics, and shipped core authentication and UCard ID features for millions of members.',
+      'Owned the entire Google Wallet implementation end-to-end from product handoff through production rollout, and built Apple Wallet and device biometrics alongside HSID Login and UCard ID serving millions of primary and dependent members.',
       'Owned mobile CI/CD pipelines and led the migration from GitHub Actions to Bitrise.',
     ],
     tags: ['React Native', 'RxJS', 'iOS', 'Android', 'Bitrise', 'GitHub Actions'],
