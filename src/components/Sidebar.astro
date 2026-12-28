@@ -1,0 +1,37 @@
+---
+import { navItems, site } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<header
+  class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-24"
+>
+  <div>
+    <p class="font-mono text-xs tracking-[0.22em] text-teal-300 uppercase">Portfolio</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl">
+      <a href="/" class="hover:text-teal-200">{site.name}</a>
+    </h1>
+    <h2 class="mt-3 text-lg font-medium text-slate-200 sm:text-xl">{site.role}</h2>
+    <p class="mt-4 max-w-sm text-[0.98rem] leading-relaxed text-slate-400">
+      {site.positioning}
+    </p>
+
+    <nav class="mt-8 lg:mt-10" aria-label="Section navigation">
+      <ul class="flex flex-wrap gap-x-5 gap-y-3 lg:block lg:space-y-4">
+        {
+          navItems.map((item) => (
+            <li>
+              <a class="nav-link" href={`#${item.id}`} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="mt-8 lg:mt-0">
+    <SocialLinks />
+  </div>
+</header>

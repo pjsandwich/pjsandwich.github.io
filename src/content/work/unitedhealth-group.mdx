@@ -1,0 +1,29 @@
+---
+title: UnitedHealth Group — RxJS Federated Mobile Architecture
+org: UnitedHealth Group
+kind: project
+summary: Co-designed an RxJS event-driven federated architecture for the UnitedHealthcare React Native app so 10+ independent teams could ship from separate repositories, then led platform governance, Wallet, and biometrics work.
+period: Dec 2022 — Nov 2025
+tags:
+  - React Native
+  - RxJS
+  - iOS
+  - Android
+  - Bitrise
+featured: true
+order: 2
+---
+
+UnitedHealthcare’s React Native app needed a way for many feature teams to ship without sharing write access to a single main repository. The mobile platform team co-designed and launched an RxJS event-driven federated development architecture that made that split possible.
+
+## Federated delivery
+
+More than 10 independent feature teams ship across separate repositories. The architecture keeps feature work isolated while the platform owns the contracts, event flow, and integration points that hold the app together.
+
+The role later shifted into platform governance and developer-experience leadership: cross-repo architecture guardrails, engineering documentation, and system-level troubleshooting across the federated teams.
+
+## Native modules and release engineering
+
+Native iOS and Android modules cover Apple Wallet, Google Wallet, and device biometrics. Core authentication (HSID Login) and UCard ID features serve millions of primary and dependent members.
+
+Mobile CI/CD pipelines were owned end to end, including the migration from GitHub Actions to Bitrise to streamline build and release workflows.

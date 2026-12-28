@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<h2
+  id={`${id}-heading`}
+  class="sticky top-0 z-20 -mx-6 mb-6 bg-[#0b1120]/90 px-6 py-4 font-mono text-xs tracking-[0.2em] text-slate-100 uppercase backdrop-blur lg:static lg:mx-0 lg:mb-8 lg:bg-transparent lg:px-0 lg:py-0 lg:text-slate-400"
+>
+  {label}
+</h2>

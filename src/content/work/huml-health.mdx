@@ -1,0 +1,29 @@
+---
+title: Huml Health — Clinical Platform & EMR Reconciliation
+org: Huml Health
+kind: project
+summary: Full-stack, mobile, and infrastructure work on a TypeScript Turborepo monorepo for clinician dashboards, microservices, and patient health devices, including Kipu EMR reconciliation and PHI-safe repair tooling.
+period: Nov 2025 — Present
+tags:
+  - TypeScript
+  - Turborepo
+  - PostgreSQL
+  - Expo
+  - Kubernetes
+featured: true
+order: 1
+---
+
+Huml Health’s platform spans clinician dashboards, backend microservices, and patient health devices. The engineering work sits in a TypeScript Turborepo monorepo and covers product features, data integrity, mobile safeguards, and infrastructure.
+
+## Clinical workflows and EMR reconciliation
+
+Clinical lifecycle-review workflows and Kipu EMR reconciliation use PostgreSQL advisory locks, facility-admin authorization, and audit logging so chart updates stay serialized, authorized, and reviewable.
+
+A dry-run/apply production data-repair CLI handles duplicate patient-chart reconciliation. It uses transactional locking, biometric sample deduplication, and PHI-safe logging so operators can inspect a repair before it is applied.
+
+## Mobile, architecture, and operations
+
+The mobile app includes a HIPAA-conscious Face ID lock and a background app-switcher privacy cover. Web and mobile clients moved through an MVVM architecture migration, Expo SDK 54, and Galaxy Watch device workflows written in Kotlin.
+
+Clinician dashboard workflows migrated from GraphQL to REST. Operational work includes Datadog monitoring dashboards plus Terraform (S3) and Kubernetes/Flux infrastructure updates.
