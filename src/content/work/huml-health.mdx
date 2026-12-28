@@ -1,0 +1,31 @@
+---
+title: Huml Health — Clinical Platform & EMR Reconciliation
+org: Huml Health
+kind: project
+summary: Full-stack, mobile, and infrastructure work on a TypeScript Turborepo monorepo for clinician dashboards, microservices, and patient health devices, including Kipu EMR reconciliation and PHI-safe repair tooling.
+period: Nov 2025 — Present
+tags:
+  - TypeScript
+  - Turborepo
+  - PostgreSQL
+  - Expo
+  - Kubernetes
+featured: true
+order: 1
+---
+
+## Context / Problem
+
+Huml Health’s platform spans clinician dashboards, backend microservices, and patient health devices. The work sits in a TypeScript Turborepo monorepo and has to keep clinical records consistent, authorized, and reviewable. Duplicate patient charts, biometric sample collisions, and mobile privacy on shared devices were part of that operating problem.
+
+## Architecture
+
+Clinical lifecycle-review workflows and Kipu EMR reconciliation use PostgreSQL advisory locks, facility-admin authorization, and audit logging so chart updates stay serialized and attributable.
+
+A dry-run/apply production data-repair CLI handles duplicate patient-chart reconciliation. It uses transactional locking, biometric sample deduplication, and PHI-safe logging so a repair can be inspected before it is applied.
+
+On mobile, a HIPAA-conscious Face ID lock and background app-switcher privacy cover protect clinical sessions. Web and mobile clients moved through an MVVM architecture migration, Expo SDK 54, and Galaxy Watch device workflows written in Kotlin. Clinician dashboard workflows migrated from GraphQL to REST. Operational work includes Datadog monitoring dashboards plus Terraform (S3) and Kubernetes/Flux infrastructure updates.
+
+## Outcome
+
+The platform now has explicit clinical review and EMR reconciliation paths, a controlled production repair tool for duplicate charts, and mobile safeguards for sensitive health data. Dashboard, device, and infrastructure work stay in the same TypeScript monorepo so clinician, patient, and operations changes can ship together.

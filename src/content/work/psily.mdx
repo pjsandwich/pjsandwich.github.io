@@ -1,0 +1,32 @@
+---
+title: Psily — 0→1 Wellness Mobile App & Research Portal
+org: Psily
+kind: project
+summary: Founder-built React Native/Expo wellness app with HealthKit and Google Fit, an AWS serverless backend, OpenAI check-in reporting, and a Next.js research portal with Stripe subscriptions.
+period: Jan 2021 — Feb 2025
+tags:
+  - Expo
+  - AWS
+  - GraphQL
+  - Next.js
+  - Stripe
+  - OpenAI
+featured: true
+order: 3
+---
+
+## Context / Problem
+
+Psily started as a 0→1 wellness and supplement-tracking product. It needed a mobile app people could use every day, a backend that could support research-safe data delivery, and a portal where partners could work with anonymized results.
+
+## Architecture
+
+The mobile app was built with React Native and Expo, with Apple HealthKit, Google Fit, Apple Sign-In, custom reminder scheduling, and EAS release pipelines.
+
+The backend runs on AWS Amplify, AppSync GraphQL, Lambda, DynamoDB, and Cognito. DynamoDB Stream anonymization pipelines and custom batch resolvers support research-safe data delivery. Check-in sentiment and topic reporting use the OpenAI API on that anonymized stream.
+
+A Next.js research portal delivers anonymized data in real time and bills subscriptions through Stripe. Partner and marketing web properties shipped alongside the portal.
+
+## Outcome
+
+Psily shipped as a complete 0→1 system: a wellness mobile app, a serverless AWS backend with anonymization and reporting, and a billed research portal with supporting web properties.

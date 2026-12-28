@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import { education } from '../data/experience';
+import SectionHeading from './SectionHeading.astro';
+import TechPills from './TechPills.astro';
+
+const work = (await getCollection('work'))
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="mt-20 lg:mt-28" aria-labelledby="projects-heading">
+  <SectionHeading id="projects" label="Projects & Research" />
+  <div class="hatch mb-6 h-3 border-y border-zinc-800/80" aria-hidden="true"></div>
+  <ul class="space-y-3">
+    {
+      work.map((entry) => {
+        const href = entry.data.href ?? `/work/${entry.id}`;
+        const external = Boolean(entry.data.href);
+        return (
+          <li>
+            <article class="work-card relative p-5 transition duration-200">
+              <p class="font-mono text-xs tracking-wide text-zinc-500">
+                {entry.data.kind === 'research' ? 'Research' : 'Case study'} · {entry.data.period}
+              </p>
+              <h3 class="mt-2 text-base font-medium text-zinc-50">
+                <a
+                  class="after:absolute after:inset-0 hover:text-white"
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
+                >
+                  {entry.data.title}
+                  {external && <span aria-hidden="true"> ↗</span>}
+                </a>
+              </h3>
+              <p class="mt-1 text-sm text-zinc-500">{entry.data.org}</p>
+              <p class="mt-3 text-sm leading-6 text-zinc-400">{entry.data.summary}</p>
+              <TechPills tags={entry.data.tags} />
+            </article>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <aside class="mt-10 border border-zinc-800/80 bg-[#0a0a0c] p-5" aria-labelledby="education-heading">
+    <h3 id="education-heading" class="font-mono text-xs tracking-[0.18em] text-zinc-300 uppercase">
+      Education
+    </h3>
+    <ul class="mt-4 space-y-4">
+      {
+        education.map((item) => (
+          <li>
+            <p class="text-sm font-medium text-zinc-50">{item.credential}</p>
+            <p class="text-sm text-zinc-400">{item.school}</p>
+            <p class="mt-1 font-mono text-xs text-zinc-500">
+              {item.period} · {item.notes}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+</section>
