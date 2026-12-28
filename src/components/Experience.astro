@@ -7,35 +7,44 @@ import TechPills from './TechPills.astro';
 
 <section id="experience" class="mt-20 lg:mt-28" aria-labelledby="experience-heading">
   <SectionHeading id="experience" label="Experience" />
-  <ol class="experience-list space-y-4">
+  <div class="hatch mb-6 h-3 border-y border-zinc-800/80" aria-hidden="true"></div>
+  <ol>
     {
       experience.map((job) => (
         <li>
-          <article class="experience-card group rounded-lg border border-transparent p-5 transition duration-200 hover:border-slate-800 hover:bg-slate-900/50 focus-within:border-slate-800 focus-within:bg-slate-900/50">
-            <header class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 class="text-base font-medium text-slate-100">
-                {job.title}
-                <span class="text-teal-300"> · {job.company}</span>
-              </h3>
-              <p class="font-mono text-xs tracking-wide text-slate-500">{job.period}</p>
-            </header>
-            <p class="mt-3 text-sm leading-6 text-slate-400">{job.summary}</p>
-            <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-400">
+          <details class="experience-row group py-5" open={job.current}>
+            <summary class="grid gap-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-base font-medium text-zinc-50">
+                    {job.title}
+                    <span class="text-emerald-400"> · {job.company}</span>
+                  </h3>
+                  <p class="mt-1 font-mono text-xs tracking-wide text-zinc-500">{job.period}</p>
+                </div>
+                <span
+                  class="experience-chevron mt-1 inline-flex h-6 w-6 items-center justify-center border border-zinc-800/80 text-zinc-400 transition"
+                  aria-hidden="true"
+                >
+                  ▾
+                </span>
+              </div>
+              <p class="text-sm leading-6 text-zinc-400">{job.summary}</p>
+              <TechPills tags={job.tags} />
+            </summary>
+            <ul class="mt-4 space-y-2 border-l border-zinc-800/80 pl-4 text-sm leading-6 text-zinc-400">
               {job.highlights.map((highlight) => (
-                <li class="pl-4 -indent-4 before:mr-2 before:text-teal-400 before:content-['▹']">
-                  {highlight}
-                </li>
+                <li>{highlight}</li>
               ))}
             </ul>
-            <TechPills tags={job.tags} />
-          </article>
+          </details>
         </li>
       ))
     }
   </ol>
   <p class="mt-8">
     <a
-      class="inline-flex items-center gap-2 font-medium text-slate-100 transition hover:text-teal-300"
+      class="inline-flex items-center gap-2 font-medium text-zinc-50 transition hover:text-emerald-300"
       href={site.resumePath}
       target="_blank"
       rel="noreferrer"

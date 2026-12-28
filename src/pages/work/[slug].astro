@@ -20,19 +20,31 @@ const title = `${entry.data.title} — ${site.name}`;
 
 <BaseLayout title={title} description={entry.data.summary}>
   <div class="mx-auto min-h-screen max-w-3xl px-6 py-12 md:px-12 md:py-20">
-    <p class="font-mono text-xs tracking-[0.18em] text-teal-300 uppercase">
-      <a class="hover:text-teal-200" href="/">← {site.name}</a>
+    <div class="flex items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+      <a class="font-mono text-xs tracking-[0.18em] text-zinc-300 uppercase hover:text-white" href="/">
+        ← Back
+      </a>
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 border border-zinc-800/80 px-2 py-1 font-mono text-[0.68rem] tracking-[0.12em] text-zinc-400 uppercase transition hover:border-zinc-600 hover:text-zinc-50"
+        data-cmdk-open
+        aria-haspopup="dialog"
+        aria-controls="command-palette"
+      >
+        Jump
+        <kbd class="text-zinc-300" data-cmdk-shortcut>⌘K</kbd>
+      </button>
+    </div>
+    <p class="mt-10 font-mono text-xs tracking-wide text-zinc-500">
+      {entry.data.kind === 'research' ? 'Research' : 'Case study'} · {entry.data.period}
     </p>
-    <p class="mt-8 font-mono text-xs tracking-wide text-slate-500">
-      {entry.data.kind === 'research' ? 'Research' : 'Project'} · {entry.data.period}
-    </p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-50">{entry.data.title}</h1>
-    <p class="mt-2 text-slate-400">{entry.data.org}</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-zinc-50">{entry.data.title}</h1>
+    <p class="mt-2 text-zinc-400">{entry.data.org}</p>
     {
       entry.data.href && (
         <p class="mt-4">
           <a
-            class="font-medium text-teal-300 hover:text-teal-200"
+            class="font-medium text-emerald-300 hover:text-emerald-200"
             href={entry.data.href}
             target="_blank"
             rel="noreferrer"
@@ -43,7 +55,8 @@ const title = `${entry.data.title} — ${site.name}`;
       )
     }
     <TechPills tags={entry.data.tags} />
-    <article class="prose-work mt-10">
+    <div class="hatch mt-8 h-3 border-y border-zinc-800/80" aria-hidden="true"></div>
+    <article class="prose-work mt-8">
       <Content />
     </article>
     <Footer />

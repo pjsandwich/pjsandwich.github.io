@@ -14,16 +14,18 @@ featured: true
 order: 1
 ---
 
-Huml Health’s platform spans clinician dashboards, backend microservices, and patient health devices. The engineering work sits in a TypeScript Turborepo monorepo and covers product features, data integrity, mobile safeguards, and infrastructure.
+## Context / Problem
 
-## Clinical workflows and EMR reconciliation
+Huml Health’s platform spans clinician dashboards, backend microservices, and patient health devices. The work sits in a TypeScript Turborepo monorepo and has to keep clinical records consistent, authorized, and reviewable. Duplicate patient charts, biometric sample collisions, and mobile privacy on shared devices were part of that operating problem.
 
-Clinical lifecycle-review workflows and Kipu EMR reconciliation use PostgreSQL advisory locks, facility-admin authorization, and audit logging so chart updates stay serialized, authorized, and reviewable.
+## Architecture
 
-A dry-run/apply production data-repair CLI handles duplicate patient-chart reconciliation. It uses transactional locking, biometric sample deduplication, and PHI-safe logging so operators can inspect a repair before it is applied.
+Clinical lifecycle-review workflows and Kipu EMR reconciliation use PostgreSQL advisory locks, facility-admin authorization, and audit logging so chart updates stay serialized and attributable.
 
-## Mobile, architecture, and operations
+A dry-run/apply production data-repair CLI handles duplicate patient-chart reconciliation. It uses transactional locking, biometric sample deduplication, and PHI-safe logging so a repair can be inspected before it is applied.
 
-The mobile app includes a HIPAA-conscious Face ID lock and a background app-switcher privacy cover. Web and mobile clients moved through an MVVM architecture migration, Expo SDK 54, and Galaxy Watch device workflows written in Kotlin.
+On mobile, a HIPAA-conscious Face ID lock and background app-switcher privacy cover protect clinical sessions. Web and mobile clients moved through an MVVM architecture migration, Expo SDK 54, and Galaxy Watch device workflows written in Kotlin. Clinician dashboard workflows migrated from GraphQL to REST. Operational work includes Datadog monitoring dashboards plus Terraform (S3) and Kubernetes/Flux infrastructure updates.
 
-Clinician dashboard workflows migrated from GraphQL to REST. Operational work includes Datadog monitoring dashboards plus Terraform (S3) and Kubernetes/Flux infrastructure updates.
+## Outcome
+
+The platform now has explicit clinical review and EMR reconciliation paths, a controlled production repair tool for duplicate charts, and mobile safeguards for sensitive health data. Dashboard, device, and infrastructure work stay in the same TypeScript monorepo so clinician, patient, and operations changes can ship together.

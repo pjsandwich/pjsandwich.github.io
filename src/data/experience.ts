@@ -7,6 +7,7 @@ export type ExperienceItem = {
   summary: string;
   highlights: string[];
   tags: string[];
+  current?: boolean;
 };
 
 export const experience: ExperienceItem[] = [
@@ -16,6 +17,7 @@ export const experience: ExperienceItem[] = [
     period: 'Nov 2025 — Present',
     start: '2025-11',
     end: 'Present',
+    current: true,
     summary:
       'Own end-to-end full-stack, mobile, and infrastructure engineering across a TypeScript Turborepo monorepo powering clinician dashboards, microservices, and patient health devices.',
     highlights: [

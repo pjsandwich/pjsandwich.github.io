@@ -6,19 +6,20 @@
 @theme {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-navy: #0b1120;
-  --color-ink: #0f172a;
-  --color-heading: #f1f5f9;
-  --color-body: #94a3b8;
-  --color-muted: #64748b;
-  --color-accent: #2dd4bf;
-  --color-accent-soft: #5eead4;
+  --color-obsidian: #09090b;
+  --color-ink: #0a0a0c;
+  --color-heading: #fafafa;
+  --color-body: #a1a1aa;
+  --color-muted: #71717a;
+  --color-line: rgb(39 39 42 / 0.8);
+  --color-accent: #34d399;
+  --color-accent-soft: #6ee7b7;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.75rem;
-  background: var(--color-navy);
+  background: var(--color-obsidian);
 }
 
 @media (min-width: 1024px) {
@@ -35,14 +36,14 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--color-navy);
+  background: var(--color-obsidian);
   color: var(--color-body);
   font-family: var(--font-sans);
   line-height: 1.7;
 }
 
 ::selection {
-  background: rgb(45 212 191 / 0.28);
+  background: rgb(52 211 153 / 0.24);
   color: var(--color-heading);
 }
 
@@ -55,10 +56,10 @@ body {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 80;
+  z-index: 90;
   border-radius: 0.375rem;
   background: var(--color-accent);
-  color: #042f2e;
+  color: #052e1c;
   padding: 0.6rem 0.9rem;
   font-weight: 600;
 }
@@ -71,11 +72,11 @@ body {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 20;
   background: radial-gradient(
-    620px circle at var(--spot-x, 50%) var(--spot-y, 20%),
-    rgb(45 212 191 / 0.09),
-    transparent 42%
+    560px circle at var(--spot-x, 50%) var(--spot-y, 18%),
+    rgb(250 250 250 / 0.045),
+    transparent 46%
   );
 }
 
@@ -83,6 +84,20 @@ body {
   .spotlight {
     display: none;
   }
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgb(63 63 70 / 0.28) 5px,
+    rgb(63 63 70 / 0.28) 6px
+  );
 }
 
 .nav-link {
@@ -117,20 +132,93 @@ body {
   background: var(--color-accent);
 }
 
-.experience-list:hover .experience-card,
-.experience-list:focus-within .experience-card {
-  opacity: 0.45;
+.experience-row {
+  border-top: 1px solid var(--color-line);
 }
 
-.experience-list .experience-card:hover,
-.experience-list .experience-card:focus-within {
-  opacity: 1;
+.experience-row:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.experience-row summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.experience-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-row[open] .experience-chevron {
+  transform: rotate(180deg);
+}
+
+.work-card {
+  border: 1px solid var(--color-line);
+  background: rgb(10 10 12 / 0.72);
+}
+
+.work-card:hover,
+.work-card:focus-within {
+  border-color: rgb(82 82 91 / 0.9);
+  background: rgb(24 24 27 / 0.55);
+}
+
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 1rem;
+  background: rgb(9 9 11 / 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.cmdk-overlay.is-open {
+  display: flex;
+}
+
+.cmdk-panel {
+  width: min(36rem, 100%);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: #0c0c0e;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.45);
+}
+
+.cmdk-item[aria-selected="true"] {
+  background: rgb(39 39 42 / 0.7);
+  color: var(--color-heading);
+}
+
+.toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 85;
+  display: none;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: #111113;
+  color: var(--color-heading);
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toast.is-visible {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-link,
   .nav-link::before,
-  .experience-card,
+  .experience-chevron,
   .work-card {
     transition: none;
   }
@@ -141,11 +229,12 @@ body {
 }
 
 .prose-work h2 {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   color: var(--color-heading);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .prose-work p + p,

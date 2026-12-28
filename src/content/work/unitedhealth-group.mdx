@@ -14,16 +14,18 @@ featured: true
 order: 2
 ---
 
-UnitedHealthcare’s React Native app needed a way for many feature teams to ship without sharing write access to a single main repository. The mobile platform team co-designed and launched an RxJS event-driven federated development architecture that made that split possible.
+## Context / Problem
 
-## Federated delivery
+UnitedHealthcare’s React Native app needed a way for many feature teams to ship without sharing write access to a single main repository. The platform also had to support native wallet, biometric, authentication, and member-ID features used by primary and dependent members.
 
-More than 10 independent feature teams ship across separate repositories. The architecture keeps feature work isolated while the platform owns the contracts, event flow, and integration points that hold the app together.
+## Architecture
 
-The role later shifted into platform governance and developer-experience leadership: cross-repo architecture guardrails, engineering documentation, and system-level troubleshooting across the federated teams.
+The mobile platform team co-designed and launched an RxJS event-driven federated development architecture. More than 10 independent feature teams ship across separate repositories. Feature work stays isolated while the platform owns the contracts, event flow, and integration points that hold the app together.
 
-## Native modules and release engineering
+The role later moved into platform governance and developer-experience leadership: cross-repo architecture guardrails, engineering documentation, and system-level troubleshooting across the federated teams.
 
-Native iOS and Android modules cover Apple Wallet, Google Wallet, and device biometrics. Core authentication (HSID Login) and UCard ID features serve millions of primary and dependent members.
+Native iOS and Android modules cover Apple Wallet, Google Wallet, and device biometrics. Core authentication (HSID Login) and UCard ID features sit on that same mobile platform. Mobile CI/CD pipelines were owned end to end, including the migration from GitHub Actions to Bitrise.
 
-Mobile CI/CD pipelines were owned end to end, including the migration from GitHub Actions to Bitrise to streamline build and release workflows.
+## Outcome
+
+Independent teams can ship from separate repositories without direct main-repo access. Platform governance, native wallet and biometric modules, and the Bitrise release path give the federated app a shared architecture and a consistent delivery process.

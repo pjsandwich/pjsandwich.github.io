@@ -4,15 +4,27 @@ import SocialLinks from './SocialLinks.astro';
 ---
 
 <header
-  class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-24"
+  class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:border-r lg:border-zinc-800/80 lg:py-24 lg:pr-10"
 >
   <div>
-    <p class="font-mono text-xs tracking-[0.22em] text-teal-300 uppercase">Portfolio</p>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl">
-      <a href="/" class="hover:text-teal-200">{site.name}</a>
+    <div class="flex items-center justify-between gap-4">
+      <p class="font-mono text-xs tracking-[0.22em] text-emerald-400 uppercase">Portfolio</p>
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 border border-zinc-800/80 px-2 py-1 font-mono text-[0.68rem] tracking-[0.12em] text-zinc-400 uppercase transition hover:border-zinc-600 hover:text-zinc-50"
+        data-cmdk-open
+        aria-haspopup="dialog"
+        aria-controls="command-palette"
+      >
+        <span class="hidden sm:inline">Jump</span>
+        <kbd class="text-zinc-300" data-cmdk-shortcut>⌘K</kbd>
+      </button>
+    </div>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
+      <a href="/" class="hover:text-white">{site.name}</a>
     </h1>
-    <h2 class="mt-3 text-lg font-medium text-slate-200 sm:text-xl">{site.role}</h2>
-    <p class="mt-4 max-w-sm text-[0.98rem] leading-relaxed text-slate-400">
+    <h2 class="mt-3 text-lg font-medium text-zinc-200 sm:text-xl">{site.role}</h2>
+    <p class="mt-4 max-w-sm text-[0.98rem] leading-relaxed text-zinc-400">
       {site.positioning}
     </p>
 
