@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { education } from '../data/experience';
 import SectionHeading from './SectionHeading.astro';
 import TechPills from './TechPills.astro';
+import { withBase } from '../lib/paths';
 
 const work = (await getCollection('work'))
   .filter((entry) => entry.data.featured)
@@ -15,7 +16,7 @@ const work = (await getCollection('work'))
   <ul class="space-y-3">
     {
       work.map((entry) => {
-        const href = entry.data.href ?? `/work/${entry.id}`;
+        const href = entry.data.href ?? withBase(`/work/${entry.id}`);
         const external = Boolean(entry.data.href);
         return (
           <li>

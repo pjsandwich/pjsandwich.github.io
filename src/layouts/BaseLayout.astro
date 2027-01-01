@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import CommandPalette from '../components/CommandPalette.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
@@ -22,8 +23,8 @@ const canonical = Astro.url.href;
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#09090b" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
