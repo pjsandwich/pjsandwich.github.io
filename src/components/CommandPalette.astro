@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 
 const work = (await getCollection('work'))
   .filter((entry) => entry.data.featured)
@@ -17,14 +18,14 @@ type Command = {
 };
 
 const commands: Command[] = [
-  { id: 'about', label: 'Jump to About', hint: 'Section', href: '/#about', group: 'Navigate' },
-  { id: 'experience', label: 'Jump to Experience', hint: 'Section', href: '/#experience', group: 'Navigate' },
-  { id: 'projects', label: 'Jump to Projects & Research', hint: 'Section', href: '/#projects', group: 'Navigate' },
+  { id: 'about', label: 'Jump to About', hint: 'Section', href: `${withBase('/')}#about`, group: 'Navigate' },
+  { id: 'experience', label: 'Jump to Experience', hint: 'Section', href: `${withBase('/')}#experience`, group: 'Navigate' },
+  { id: 'projects', label: 'Jump to Projects & Research', hint: 'Section', href: `${withBase('/')}#projects`, group: 'Navigate' },
   ...work.map((entry) => ({
     id: entry.id,
     label: entry.data.title,
     hint: entry.data.href ? 'Publication' : 'Case study',
-    href: entry.data.href ?? `/work/${entry.id}`,
+    href: entry.data.href ?? withBase(`/work/${entry.id}`),
     external: Boolean(entry.data.href),
     group: 'Work',
   })),
